@@ -1,7 +1,5 @@
 package me.hsgamer.extrastorage.listener;
 
-import com.bgsoftware.wildstacker.api.WildStackerAPI;
-import com.bgsoftware.wildstacker.api.objects.StackedItem;
 import com.craftaro.ultimatestacker.api.UltimateStackerApi;
 import com.craftaro.ultimatestacker.api.stack.item.StackedItemManager;
 import dev.rosewood.rosestacker.api.RoseStackerAPI;
@@ -14,6 +12,7 @@ import me.hsgamer.extrastorage.data.Constants;
 import me.hsgamer.extrastorage.manager.CacheManager;
 import me.hsgamer.extrastorage.manager.UserManager;
 import me.hsgamer.extrastorage.util.ItemUtil;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -21,9 +20,12 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class PickupListener implements Listener, ListenerComponent {
@@ -62,11 +64,45 @@ public class PickupListener implements Listener, ListenerComponent {
 
     private PickupHandler getPickupHandler() {
         PluginManager pluginManager = instance.getServer().getPluginManager();
-        if (pluginManager.isPluginEnabled("WildStacker"))
+        if (pluginManager.isPluginEnabled("WildStacker")) {
             return new PickupHandler() {
+                private final boolean problem = checkProblem();
+
+                private boolean isWildStackerCancellationSupported(String version) {
+                    String[] split = version.split("[.-]");
+                    try {
+                        int year = Integer.parseInt(split[0]);
+                        int release = split.length > 1 ? Integer.parseInt(split[1]) : 0;
+                        return year > 2026 || (year == 2026 && release >= 1);
+                    } catch (NumberFormatException e) {
+                        return false;
+                    }
+                }
+
+                private boolean isWildStackerFixStackEnabled(Plugin wildStacker) {
+                    File configFile = new File(wildStacker.getDataFolder(), "config.yml");
+                    return configFile.isFile() && YamlConfiguration.loadConfiguration(configFile).getBoolean("items.fix-stack", false);
+                }
+
+                private boolean checkProblem() {
+                    final Plugin wildStacker = Objects.requireNonNull(pluginManager.getPlugin("WildStacker"));
+                    final String version = wildStacker.getDescription().getVersion();
+                    if (!isWildStackerCancellationSupported(version)) {
+                        instance.getLogger().warning("Pickup to storage is disabled: WildStacker " + version + " is too old, 2026.1 or newer is required.");
+                        return true;
+                    }
+                    // with fix-stack, a stack bigger than the max stack size is exposed as the max stack size
+                    // only, so the amount beyond it is lost when the pickup is handled by the storage
+                    if (isWildStackerFixStackEnabled(wildStacker)) {
+                        instance.getLogger().warning("Pickup to storage is disabled: set 'items.fix-stack' to false in WildStacker's config.yml to enable it.");
+                        return true;
+                    }
+                    return false;
+                }
+
                 @Override
                 public boolean hasProblem() {
-                    return true;
+                    return problem;
                 }
 
                 @Override
@@ -76,16 +112,20 @@ public class PickupListener implements Listener, ListenerComponent {
 
                 @Override
                 public int getAmount(Item entity, ItemStack item, int remaining) {
-                    return WildStackerAPI.getItemAmount(entity);
+                    return item.getAmount() + remaining;
                 }
 
                 @Override
                 public void applyAmount(Item entity, ItemStack item, int amount) {
-                    StackedItem sItem = WildStackerAPI.getStackedItem(entity);
-                    sItem.setStackAmount(amount, true);
+                    // The item in the event may be that temporary item, and writing to it changes nothing
+                    // in the world. Removing it makes WildStacker remove the real stack as well.
+                    ItemStack residual = item.clone();
+                    residual.setAmount(amount);
+                    entity.getWorld().dropItem(entity.getLocation(), residual);
+                    entity.remove();
                 }
             };
-        else if (pluginManager.isPluginEnabled("UltimateStacker"))
+        } else if (pluginManager.isPluginEnabled("UltimateStacker"))
             return new PickupHandler() {
                 @Override
                 public int getAmount(Item entity, ItemStack item, int remaining) {
