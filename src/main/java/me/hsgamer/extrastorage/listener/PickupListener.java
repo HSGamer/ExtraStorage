@@ -1,7 +1,8 @@
 package me.hsgamer.extrastorage.listener;
 
-import com.craftaro.ultimatestacker.api.UltimateStackerApi;
-import com.craftaro.ultimatestacker.api.stack.item.StackedItemManager;
+import com.songoda.ultimatestacker.api.UltimateStackerApi;
+import com.songoda.ultimatestacker.api.modules.stack.item.StackedItem;
+import com.songoda.ultimatestacker.api.modules.stack.item.StackedItemManager;
 import dev.rosewood.rosestacker.api.RoseStackerAPI;
 import io.github.projectunified.minelib.plugin.listener.ListenerComponent;
 import me.hsgamer.extrastorage.ExtraStorage;
@@ -25,6 +26,7 @@ import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
+import java.math.BigInteger;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -128,15 +130,29 @@ public class PickupListener implements Listener, ListenerComponent {
         } else if (pluginManager.isPluginEnabled("UltimateStacker"))
             return new PickupHandler() {
                 @Override
+                public boolean hasProblem() {
+                    return true; // TODO: Remove this when it's stable
+                }
+
+                @Override
                 public int getAmount(Item entity, ItemStack item, int remaining) {
-                    StackedItemManager manager = UltimateStackerApi.getStackedItemManager();
-                    return manager.isStackedItem(entity) ? manager.getActualItemAmount(entity) : item.getAmount();
+                    StackedItemManager manager = UltimateStackerApi.getItemManager();
+                    assert manager != null;
+                    StackedItem stackedItem = manager.getStackedItem(entity);
+                    return stackedItem != null ? stackedItem.getAmount().intValue() : item.getAmount();
                 }
 
                 @Override
                 public void applyAmount(Item entity, ItemStack item, int amount) {
-                    StackedItemManager manager = UltimateStackerApi.getStackedItemManager();
-                    manager.updateStack(entity, amount);
+                    StackedItemManager manager = UltimateStackerApi.getItemManager();
+                    assert manager != null;
+                    StackedItem stackedItem = manager.getStackedItem(entity);
+                    if (stackedItem != null) {
+                        stackedItem.setAmount(BigInteger.valueOf(amount));
+                    } else {
+                        item.setAmount(amount);
+                        entity.setItemStack(item);
+                    }
                 }
             };
         else if (pluginManager.isPluginEnabled("RoseStacker"))
