@@ -130,9 +130,24 @@ public class PickupListener implements Listener, ListenerComponent {
             };
         } else if (pluginManager.isPluginEnabled("UltimateStacker"))
             return new NullableStackedItemHandler<StackedItem>() {
+                private final boolean problem = checkProblem();
+
+                private boolean checkProblem() {
+                    final String version = Objects.requireNonNull(pluginManager.getPlugin("UltimateStacker")).getDescription().getVersion();
+                    // the version can carry a suffix, like 5.0.0-SNAPSHOT
+                    try {
+                        if (Integer.parseInt(version.split("[.-]")[0]) == 5) {
+                            return false;
+                        }
+                    } catch (NumberFormatException ignored) {
+                    }
+                    instance.getLogger().warning("Pickup to storage is disabled: UltimateStacker " + version + " is not supported, 5.x.x is required.");
+                    return true;
+                }
+
                 @Override
                 public boolean hasProblem() {
-                    return true; // TODO: Remove this when it's stable
+                    return problem;
                 }
 
                 @Override
