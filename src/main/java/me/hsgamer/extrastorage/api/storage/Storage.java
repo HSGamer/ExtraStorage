@@ -144,7 +144,7 @@ public interface Storage {
         } else if (freeSpace < 1) {
             return 0;
         } else {
-            store = (int) Math.min(freeSpace, amount);
+            store = Math.toIntExact(Math.min(freeSpace, amount));
         }
 
         if (store < amount) {

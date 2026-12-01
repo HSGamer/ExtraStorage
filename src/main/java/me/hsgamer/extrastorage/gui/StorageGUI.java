@@ -172,7 +172,7 @@ public class StorageGUI extends BaseGUI<StorageGUI.SortType, StorageGuiConfig, S
                                 return;
                             }
 
-                            int current = (int) Math.min(item.getQuantity(), Integer.MAX_VALUE);
+                            int current = ItemUtil.toItemAmount(item.getQuantity());
                             if (current <= 0) {
                                 player.sendMessage(Utils.formatMessage(plugin.get(MessageConfig.class).fail().notEnoughItem()).replaceAll(Utils.getRegex("item"), setting.getNameFormatted(key, true)));
                                 return;

@@ -153,6 +153,17 @@ public class ItemUtil {
     }
 
     /**
+     * Limit the amount to the range of an item stack, so a stacker amount that is bigger than an item stack
+     * can still be written back to the item.
+     *
+     * @param amount the amount
+     * @return the amount, capped at {@link Integer#MAX_VALUE}
+     */
+    public static int toItemAmount(long amount) {
+        return (int) Math.min(amount, Integer.MAX_VALUE);
+    }
+
+    /**
      * Get the free space of the player's inventory for the item.
      *
      * @param player the player

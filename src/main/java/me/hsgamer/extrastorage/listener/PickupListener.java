@@ -24,6 +24,7 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.math.BigInteger;
@@ -128,57 +129,52 @@ public class PickupListener implements Listener, ListenerComponent {
                 }
             };
         } else if (pluginManager.isPluginEnabled("UltimateStacker"))
-            return new PickupHandler() {
+            return new NullableStackedItemHandler<StackedItem>() {
                 @Override
                 public boolean hasProblem() {
                     return true; // TODO: Remove this when it's stable
                 }
 
                 @Override
-                public int getAmount(Item entity, ItemStack item, int remaining) {
+                public @Nullable StackedItem getStackedItem(Item entity) {
                     StackedItemManager manager = UltimateStackerApi.getItemManager();
                     assert manager != null;
-                    StackedItem stackedItem = manager.getStackedItem(entity);
-                    return stackedItem != null ? stackedItem.getAmount().intValue() : item.getAmount();
+                    return manager.getStackedItem(entity);
                 }
 
                 @Override
-                public void applyAmount(Item entity, ItemStack item, int amount) {
-                    StackedItemManager manager = UltimateStackerApi.getItemManager();
-                    assert manager != null;
-                    StackedItem stackedItem = manager.getStackedItem(entity);
-                    if (stackedItem != null) {
-                        stackedItem.setAmount(BigInteger.valueOf(amount));
-                    } else {
-                        item.setAmount(amount);
-                        entity.setItemStack(item);
-                    }
+                public int getStackAmount(StackedItem stackedItem) {
+                    BigInteger amount = stackedItem.getAmount();
+                    // an amount beyond an item stack cannot be moved without losing the rest of it
+                    if (amount.compareTo(BigInteger.valueOf(Integer.MAX_VALUE)) > 0) return 0;
+                    return amount.intValue();
+                }
+
+                @Override
+                public void setStackAmount(StackedItem stackedItem, int amount) {
+                    stackedItem.setAmount(BigInteger.valueOf(amount));
                 }
             };
         else if (pluginManager.isPluginEnabled("RoseStacker"))
-            return new PickupHandler() {
+            return new NullableStackedItemHandler<dev.rosewood.rosestacker.stack.StackedItem>() {
                 @Override
                 public EventPriority getPickupPriority() {
                     return EventPriority.LOWEST;
                 }
 
                 @Override
-                public int getAmount(Item entity, ItemStack item, int remaining) {
-                    RoseStackerAPI api = RoseStackerAPI.getInstance();
-                    dev.rosewood.rosestacker.stack.StackedItem stackedItem = api.getStackedItem(entity);
-                    return stackedItem != null ? stackedItem.getStackSize() : item.getAmount();
+                public @Nullable dev.rosewood.rosestacker.stack.StackedItem getStackedItem(Item entity) {
+                    return RoseStackerAPI.getInstance().getStackedItem(entity);
                 }
 
                 @Override
-                public void applyAmount(Item entity, ItemStack item, int amount) {
-                    RoseStackerAPI api = RoseStackerAPI.getInstance();
-                    dev.rosewood.rosestacker.stack.StackedItem stackedItem = api.getStackedItem(entity);
-                    if (stackedItem != null) {
-                        stackedItem.setStackSize(amount);
-                    } else {
-                        item.setAmount(amount);
-                        entity.setItemStack(item);
-                    }
+                public int getStackAmount(dev.rosewood.rosestacker.stack.StackedItem stackedItem) {
+                    return stackedItem.getStackSize();
+                }
+
+                @Override
+                public void setStackAmount(dev.rosewood.rosestacker.stack.StackedItem stackedItem, int amount) {
+                    stackedItem.setStackSize(amount);
                 }
             };
         else
@@ -218,6 +214,8 @@ public class PickupListener implements Listener, ListenerComponent {
         if (!storage.canStore(item)) return;
 
         int amount = pickupHandler.getAmount(entity, item, event.getRemaining());
+        // nothing to store, or a stack that cannot be moved without losing items
+        if (amount < 1) return;
         int stored = storage.consumeStack(item, amount,
                 residual -> pickupHandler.applyAmount(entity, item, residual),
                 entity::remove,
@@ -244,9 +242,48 @@ public class PickupListener implements Listener, ListenerComponent {
             return false;
         }
 
+        /**
+         * @return the amount of the stack, or 0 if the pickup must not be handled
+         */
         int getAmount(Item entity, ItemStack item, int remaining);
 
         void applyAmount(Item entity, ItemStack item, int amount);
+    }
+
+    /**
+     * A handler for stacker plugins whose stacked item is nullable, meaning the item is not always one of their stacks.
+     * When the item is not a stack of the plugin, it is handled the vanilla way.
+     */
+    private interface NullableStackedItemHandler<T> extends PickupHandler {
+        /**
+         * @return the stack of the plugin that the item belongs to, or null if the item is not one of their stacks
+         */
+        @Nullable
+        T getStackedItem(Item entity);
+
+        /**
+         * @return the amount of the stack, or 0 if the pickup must not be handled
+         */
+        int getStackAmount(T stackedItem);
+
+        void setStackAmount(T stackedItem, int amount);
+
+        @Override
+        default int getAmount(Item entity, ItemStack item, int remaining) {
+            T stackedItem = getStackedItem(entity);
+            return stackedItem != null ? getStackAmount(stackedItem) : item.getAmount() + remaining;
+        }
+
+        @Override
+        default void applyAmount(Item entity, ItemStack item, int amount) {
+            T stackedItem = getStackedItem(entity);
+            if (stackedItem != null) {
+                setStackAmount(stackedItem, amount);
+            } else {
+                item.setAmount(amount);
+                entity.setItemStack(item);
+            }
+        }
     }
 
     private static final class EntityPickupEvent implements PickupEvent {

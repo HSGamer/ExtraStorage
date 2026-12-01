@@ -190,7 +190,7 @@ public class PlayerCommand {
         }
 
         Item item = optional.get();
-        int quantity = (int) Math.min(item.getQuantity(), Integer.MAX_VALUE);
+        int quantity = ItemUtil.toItemAmount(item.getQuantity());
         if (quantity < 1) {
             throw new CommandException(Utils.formatMessage(instance.get(MessageConfig.class).fail().notEnoughItem()).replaceAll(ITEM_REGEX, instance.get(SettingConfig.class).getNameFormatted(materialKey, true)));
         }
@@ -241,7 +241,7 @@ public class PlayerCommand {
             throw new CommandException(Utils.formatMessage(instance.get(MessageConfig.class).fail().itemNotInStorage()).replaceAll(PLAYER_REGEX, player.getName()));
         }
 
-        int current = (int) Math.min(item.getQuantity(), Integer.MAX_VALUE);
+        int current = ItemUtil.toItemAmount(item.getQuantity());
         if (current < 1) {
             throw new CommandException(Utils.formatMessage(instance.get(MessageConfig.class).fail().notEnoughItem()).replaceAll(ITEM_REGEX, instance.get(SettingConfig.class).getNameFormatted(materialKey, true)));
         }
