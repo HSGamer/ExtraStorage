@@ -26,7 +26,6 @@
 		<economyshopgui.version>1.11.0</economyshopgui.version>
 		<playerpoints.version>3.3.5</playerpoints.version>
 		<tokenmanager.version>3.2.4</tokenmanager.version>
-		<ultraeconomy.version>1.1.2</ultraeconomy.version>
 		<excellenteconomy.version>2.8.0</excellenteconomy.version>
 		<placeholderapi.version>2.12.3</placeholderapi.version>
 		<wildstacker.version>2026.2</wildstacker.version>
@@ -167,10 +166,6 @@
 		<repository>
 			<id>codemc-creatorfromhell</id>
 			<url>https://repo.codemc.io/repository/creatorfromhell/</url>
-		</repository>
-		<repository>
-			<id>techscode</id>
-			<url>https://repo.techscode.com/repository/techscode-apis/</url>
 		</repository>
 		<repository>
 			<id>placeholderapi</id>
@@ -318,12 +313,6 @@
 					<artifactId>*</artifactId>
 				</exclusion>
 			</exclusions>
-		</dependency>
-		<dependency>
-			<groupId>me.TechsCode</groupId>
-			<artifactId>UltraEconomyAPI</artifactId>
-			<version>${ultraeconomy.version}</version>
-			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<groupId>su.nightexpress.excellenteconomy</groupId>

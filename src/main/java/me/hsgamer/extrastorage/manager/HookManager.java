@@ -22,7 +22,6 @@ public class HookManager implements Loadable, Reloadable {
         ECONOMY_PROVIDERS.put("ECONOMYSHOPGUI", EconomyShopGuiHook::new);
         ECONOMY_PROVIDERS.put("PLAYERPOINTS", PlayerPointsHook::new);
         ECONOMY_PROVIDERS.put("TOKENMANAGER", TokenManagerHook::new);
-        ECONOMY_PROVIDERS.put("ULTRAECONOMY", UltraEconomyHook::new);
         ECONOMY_PROVIDERS.put("COINSENGINE", ExcellentEconomyHook::new);
         ECONOMY_PROVIDERS.put("EXCELLENTECONOMY", ExcellentEconomyHook::new);
         ECONOMY_PROVIDERS.put("VAULT", VaultHook::new);

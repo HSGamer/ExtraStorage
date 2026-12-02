@@ -12,7 +12,6 @@ softdepend:
   - EconomyShopGUI-Premium
   - PlayerPoints
   - TokenManager
-  - UltraEconomy
   - ExcellentEconomy
   - WildStacker
   - UltimateStacker
