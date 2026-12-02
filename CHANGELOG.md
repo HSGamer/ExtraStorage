@@ -1,8 +1,6 @@
-- **WildStacker support is back**
+- **Add back WildStacker support**
   - Pickup works again with WildStacker 2026.1 and newer, as long as items.fix-stack is set to false. On older versions, or with fix-stack enabled, pickup stays disabled and a warning says why.
-- **Fixed the leftover being lost on a partial pickup**
-  - When the storage can only hold part of a stack, the rest is dropped on the ground now. WildStacker used to stack it back into the stack that was being picked up, and it was gone.
-- **Support UltimateStacker 5**
-  - Pickup is enabled for UltimateStacker 5 and stays disabled for other major versions. An amount larger than an item stack can hold is left alone instead of being cut short.
-- **Fixed losing the amount that did not fit into the inventory**
+- **Add UltimateStacker 5 support**
+  - Pickup is enabled for UltimateStacker 5 and stays disabled for other major versions.
+- **Fix losing the amount that did not fit into the inventory**
   - For items that RoseStacker or UltimateStacker do not stack, the whole stack is counted now, so a nearly full inventory no longer drops the rest.
