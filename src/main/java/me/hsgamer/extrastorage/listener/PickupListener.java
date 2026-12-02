@@ -5,6 +5,8 @@ import com.songoda.ultimatestacker.api.modules.stack.item.StackedItem;
 import com.songoda.ultimatestacker.api.modules.stack.item.StackedItemManager;
 import dev.rosewood.rosestacker.api.RoseStackerAPI;
 import io.github.projectunified.minelib.plugin.listener.ListenerComponent;
+import io.github.projectunified.minelib.scheduler.location.LocationScheduler;
+import me.hsgamer.extrastorage.Debug;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.storage.Storage;
 import me.hsgamer.extrastorage.api.user.User;
@@ -14,6 +16,8 @@ import me.hsgamer.extrastorage.manager.CacheManager;
 import me.hsgamer.extrastorage.manager.UserManager;
 import me.hsgamer.extrastorage.util.ItemUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.Location;
+import org.bukkit.World;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -124,8 +128,14 @@ public class PickupListener implements Listener, ListenerComponent {
                     // in the world. Removing it makes WildStacker remove the real stack as well.
                     ItemStack residual = item.clone();
                     residual.setAmount(amount);
-                    entity.getWorld().dropItem(entity.getLocation(), residual);
+                    Location location = entity.getLocation();
+                    World world = entity.getWorld();
                     entity.remove();
+                    // WildStacker only skips stacking items that can never be picked up, so it stacks the leftover
+                    // back into the stack that is removed above. Drop it on the next tick, after that stack is
+                    // really gone. This can become a plain drop once WildStacker stops stacking into a removed stack.
+                    Debug.log("[WildStacker] dropping the leftover " + amount + " at " + location);
+                    LocationScheduler.get(instance, location).runLater(() -> world.dropItem(location, residual), 1);
                 }
             };
         } else if (pluginManager.isPluginEnabled("UltimateStacker"))
