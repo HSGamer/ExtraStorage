@@ -53,7 +53,7 @@ jobs:
           VOXELSHOP_RESOURCE: 860
 
           DISCORD_URL: ${{ secrets.DISCORD_URL }}
-          DISCORD_MENTIONS: "1224672188473544735"
+          DISCORD_MENTIONS: "1574703103964356739"
           DISCORD_LINKS: |
             {
               "SpigotMC": "https://www.spigotmc.org/resources/extrastorage.90379/",
