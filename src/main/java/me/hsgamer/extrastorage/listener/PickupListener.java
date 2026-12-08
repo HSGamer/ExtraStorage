@@ -21,6 +21,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.player.PlayerPickupItemEvent;
@@ -35,9 +36,11 @@ import java.math.BigInteger;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class PickupListener implements Listener, Loadable {
+public class PickupListener implements Loadable {
     private static final boolean ENTITY_PICKUP_ITEM_EVENT_AVAILABLE = isEntityPickupItemEventAvailable();
     private final ExtraStorage instance;
+    private final Listener listenerInstance = new Listener() {
+    };
     private PickupHandler pickupHandler;
 
     public PickupListener(ExtraStorage instance) {
@@ -58,10 +61,15 @@ public class PickupListener implements Listener, Loadable {
         this.pickupHandler = getPickupHandler();
         EventPriority priority = pickupHandler.getPickupPriority();
         if (ENTITY_PICKUP_ITEM_EVENT_AVAILABLE) {
-            EntityPickupEvent.register(instance, this, priority, this::onPickup);
+            EntityPickupEvent.register(instance, listenerInstance, priority, this::onPickup);
         } else {
-            PlayerPickupEvent.register(instance, this, priority, this::onPickup);
+            PlayerPickupEvent.register(instance, listenerInstance, priority, this::onPickup);
         }
+    }
+
+    @Override
+    public void disable() {
+        HandlerList.unregisterAll(listenerInstance);
     }
 
     private PickupHandler getPickupHandler() {
