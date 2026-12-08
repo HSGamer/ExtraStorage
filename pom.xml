@@ -88,32 +88,8 @@
 									<shadedPattern>me.hsgamer.extrastorage.lib.bstats</shadedPattern>
 								</relocation>
 								<relocation>
-									<pattern>io.github.projectunified.faststats</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.faststats</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.uniitem</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.uniitem</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.minelib</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.minelib</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.craftitem</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.craftitem</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.craftux</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.craftux</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.maptemplate</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.maptemplate</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.craftcommand</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.craftcommand</shadedPattern>
+									<pattern>io.github.projectunified</pattern>
+									<shadedPattern>me.hsgamer.extrastorage.lib.projectunified</shadedPattern>
 								</relocation>
 								<relocation>
 									<pattern>me.hsgamer.hscore</pattern>
@@ -122,10 +98,6 @@
 								<relocation>
 									<pattern>me.hsgamer.topper</pattern>
 									<shadedPattern>me.hsgamer.extrastorage.lib.topper</shadedPattern>
-								</relocation>
-								<relocation>
-									<pattern>io.github.projectunified.craftconfig</pattern>
-									<shadedPattern>me.hsgamer.extrastorage.lib.craftconfig</shadedPattern>
 								</relocation>
 								<relocation>
 									<pattern>com.cryptomorin.xseries</pattern>
