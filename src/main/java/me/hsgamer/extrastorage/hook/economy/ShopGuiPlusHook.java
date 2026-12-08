@@ -1,7 +1,6 @@
 package me.hsgamer.extrastorage.hook.economy;
 
 import me.hsgamer.extrastorage.ExtraStorage;
-
 import net.brcdev.shopgui.ShopGuiPlusApi;
 import net.brcdev.shopgui.modifier.PriceModifier;
 import net.brcdev.shopgui.modifier.PriceModifierActionType;

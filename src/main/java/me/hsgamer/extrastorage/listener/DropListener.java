@@ -2,7 +2,7 @@ package me.hsgamer.extrastorage.listener;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.storage.Storage;
 import me.hsgamer.extrastorage.api.user.User;

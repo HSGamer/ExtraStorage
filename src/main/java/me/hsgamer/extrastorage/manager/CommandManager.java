@@ -1,7 +1,7 @@
 package me.hsgamer.extrastorage.manager;
 
 import io.github.projectunified.craftcommand.bukkit.BukkitCommandManager;
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.extrastorage.Debug;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.user.User;

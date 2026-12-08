@@ -3,7 +3,7 @@ package me.hsgamer.extrastorage.manager;
 import io.github.projectunified.faststats.bukkit.BukkitPlatform;
 import io.github.projectunified.faststats.gson.GsonSerializer;
 import io.github.projectunified.faststats.net.NetSubmitter;
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 

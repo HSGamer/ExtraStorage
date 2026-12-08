@@ -1,8 +1,8 @@
 package me.hsgamer.extrastorage.data.user;
 
 import com.google.gson.JsonObject;
-import me.hsgamer.hscore.gson.GsonUtils;
 import me.hsgamer.extrastorage.util.ItemUtil;
+import me.hsgamer.hscore.gson.GsonUtils;
 import me.hsgamer.topper.storage.sql.converter.BooleanSqlValueConverter;
 import me.hsgamer.topper.storage.sql.converter.ComplexSqlValueConverter;
 import me.hsgamer.topper.storage.sql.converter.NumberSqlValueConverter;

@@ -1,6 +1,6 @@
 package me.hsgamer.extrastorage.data.log;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.config.SettingConfig;
 import org.bukkit.OfflinePlayer;

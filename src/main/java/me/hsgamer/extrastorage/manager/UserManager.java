@@ -1,8 +1,8 @@
 package me.hsgamer.extrastorage.manager;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
-import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
-import io.github.projectunified.minelib.scheduler.common.task.Task;
+import io.github.projectunified.minelib.scheduler.Task;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.user.User;
 import me.hsgamer.extrastorage.config.SettingConfig;

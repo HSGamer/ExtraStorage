@@ -2,7 +2,7 @@ package me.hsgamer.extrastorage.listener;
 
 import io.github.projectunified.craftux.spigot.SpigotInventoryUI;
 import io.github.projectunified.craftux.spigot.SpigotInventoryUIListener;
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.extrastorage.ExtraStorage;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;

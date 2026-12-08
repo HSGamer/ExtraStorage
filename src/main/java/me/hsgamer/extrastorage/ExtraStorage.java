@@ -2,8 +2,8 @@ package me.hsgamer.extrastorage;
 
 import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
 import io.github.projectunified.craftconfig.proxy.ConfigGenerator;
-import io.github.projectunified.minelib.plugin.base.BasePlugin;
-import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
+import io.github.projectunified.minelib.spigot.plugin.base.BasePlugin;
+import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
 import me.hsgamer.extrastorage.config.MessageConfig;
 import me.hsgamer.extrastorage.config.SettingConfig;
 import me.hsgamer.extrastorage.data.log.Log;

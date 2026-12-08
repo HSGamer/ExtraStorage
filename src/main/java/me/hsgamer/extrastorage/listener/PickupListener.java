@@ -4,8 +4,8 @@ import com.songoda.ultimatestacker.api.UltimateStackerApi;
 import com.songoda.ultimatestacker.api.modules.stack.item.StackedItem;
 import com.songoda.ultimatestacker.api.modules.stack.item.StackedItemManager;
 import dev.rosewood.rosestacker.api.RoseStackerAPI;
-import io.github.projectunified.minelib.plugin.listener.ListenerComponent;
-import io.github.projectunified.minelib.scheduler.location.LocationScheduler;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.scheduler.location.LocationScheduler;
 import me.hsgamer.extrastorage.Debug;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.storage.Storage;
@@ -15,9 +15,9 @@ import me.hsgamer.extrastorage.data.Constants;
 import me.hsgamer.extrastorage.manager.CacheManager;
 import me.hsgamer.extrastorage.manager.UserManager;
 import me.hsgamer.extrastorage.util.ItemUtil;
-import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventPriority;
@@ -35,7 +35,7 @@ import java.math.BigInteger;
 import java.util.Objects;
 import java.util.function.Consumer;
 
-public class PickupListener implements Listener, ListenerComponent {
+public class PickupListener implements Listener, Loadable {
     private static final boolean ENTITY_PICKUP_ITEM_EVENT_AVAILABLE = isEntityPickupItemEventAvailable();
     private final ExtraStorage instance;
     private PickupHandler pickupHandler;
@@ -51,11 +51,6 @@ public class PickupListener implements Listener, ListenerComponent {
         } catch (ClassNotFoundException | LinkageError e) {
             return false;
         }
-    }
-
-    @Override
-    public JavaPlugin getPlugin() {
-        return instance;
     }
 
     @Override

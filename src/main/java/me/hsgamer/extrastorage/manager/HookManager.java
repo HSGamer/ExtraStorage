@@ -1,6 +1,6 @@
 package me.hsgamer.extrastorage.manager;
 
-import io.github.projectunified.minelib.plugin.base.Loadable;
+import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.component.Reloadable;
 import me.hsgamer.extrastorage.config.SettingConfig;

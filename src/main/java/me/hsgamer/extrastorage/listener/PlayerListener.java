@@ -1,27 +1,21 @@
 package me.hsgamer.extrastorage.listener;
 
-import io.github.projectunified.minelib.plugin.listener.ListenerComponent;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.manager.UserManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.UUID;
 
-public final class PlayerListener implements ListenerComponent {
+public final class PlayerListener implements Listener {
     private final ExtraStorage instance;
 
     public PlayerListener(ExtraStorage instance) {
         this.instance = instance;
-    }
-
-    @Override
-    public JavaPlugin getPlugin() {
-        return instance;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

@@ -1,7 +1,7 @@
 package me.hsgamer.extrastorage.manager;
 
 import io.github.projectunified.maptemplate.MapTemplate;
-import io.github.projectunified.minelib.scheduler.async.AsyncScheduler;
+import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.hscore.action.builder.ActionBuilder;
 import me.hsgamer.hscore.action.builder.ActionInput;
