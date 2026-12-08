@@ -33,7 +33,7 @@
 		<craftitem.version>1.6.2</craftitem.version>
 		<craftux.version>1.7.0</craftux.version>
 		<craftdatabase.version>0.2.0</craftdatabase.version>
-		<maptemplate.version>1.0.2</maptemplate.version>
+		<maptemplate.version>3.0.1</maptemplate.version>
 	</properties>
 
 	<build>
