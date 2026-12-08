@@ -15,8 +15,7 @@
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-		<core.version>4.10.0</core.version>
-		<topper.version>4.20.0</topper.version>
+		<topper.version>4.22.0</topper.version>
 		<spigot.version>1.20-R0.1-SNAPSHOT</spigot.version>
 		<bstats.version>3.2.1</bstats.version>
 		<faststats.version>0.22.0</faststats.version>
@@ -33,6 +32,7 @@
 		<uniitem.version>2.7.2</uniitem.version>
 		<craftitem.version>1.6.2</craftitem.version>
 		<craftux.version>1.7.0</craftux.version>
+		<craftdatabase.version>0.2.0</craftdatabase.version>
 		<maptemplate.version>1.0.2</maptemplate.version>
 	</properties>
 
@@ -222,6 +222,13 @@
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
+			<dependency>
+				<groupId>me.hsgamer</groupId>
+				<artifactId>hscore-bom</artifactId>
+				<version>4.11.0</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 
@@ -365,13 +372,7 @@
 
 		<dependency>
 			<groupId>me.hsgamer</groupId>
-			<artifactId>hscore-database-client-java</artifactId>
-			<version>${core.version}</version>
-		</dependency>
-		<dependency>
-			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-license-polymart</artifactId>
-			<version>${core.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>com.google.code.gson</groupId>
@@ -382,7 +383,6 @@
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-license-spigotmc</artifactId>
-			<version>${core.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>com.google.code.gson</groupId>
@@ -393,28 +393,30 @@
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-license-template</artifactId>
-			<version>${core.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-bukkit-action-builder</artifactId>
-			<version>${core.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-bukkit-variable</artifactId>
-			<version>${core.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>hscore-gson</artifactId>
-			<version>${core.version}</version>
 			<exclusions>
 				<exclusion>
 					<groupId>*</groupId>
 					<artifactId>*</artifactId>
 				</exclusion>
 			</exclusions>
+		</dependency>
+
+		<dependency>
+			<groupId>io.github.projectunified</groupId>
+			<artifactId>craftdatabase-client-java</artifactId>
+			<version>${craftdatabase.version}</version>
 		</dependency>
 
 		<dependency>

@@ -1,5 +1,6 @@
 package me.hsgamer.extrastorage.manager;
 
+import io.github.projectunified.craftdatabase.client.sql.java.JavaSqlClient;
 import io.github.projectunified.minelib.scheduler.Task;
 import io.github.projectunified.minelib.spigot.plugin.base.Loadable;
 import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
@@ -10,7 +11,6 @@ import me.hsgamer.extrastorage.data.stub.StubUser;
 import me.hsgamer.extrastorage.data.user.ItemImpl;
 import me.hsgamer.extrastorage.data.user.UserImpl;
 import me.hsgamer.extrastorage.util.ItemUtil;
-import me.hsgamer.hscore.database.client.sql.java.JavaSqlClient;
 import me.hsgamer.topper.data.core.DataEntry;
 import me.hsgamer.topper.data.simple.SimpleDataHolder;
 import me.hsgamer.topper.storage.core.DataStorage;
