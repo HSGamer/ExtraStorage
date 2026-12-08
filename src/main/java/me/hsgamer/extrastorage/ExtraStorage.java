@@ -3,9 +3,11 @@ package me.hsgamer.extrastorage;
 import io.github.projectunified.craftconfig.bukkit.BukkitConfig;
 import io.github.projectunified.craftconfig.proxy.ConfigGenerator;
 import io.github.projectunified.minelib.spigot.plugin.base.BasePlugin;
+import io.github.projectunified.minelib.spigot.plugin.permission.PermissionComponent;
 import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
 import me.hsgamer.extrastorage.config.MessageConfig;
 import me.hsgamer.extrastorage.config.SettingConfig;
+import me.hsgamer.extrastorage.data.Constants;
 import me.hsgamer.extrastorage.data.log.Log;
 import me.hsgamer.extrastorage.gui.*;
 import me.hsgamer.extrastorage.listener.DropListener;
@@ -43,6 +45,9 @@ public final class ExtraStorage extends BasePlugin {
     @Override
     protected List<Object> getComponents() {
         return Arrays.asList(
+                // Permissions
+                new PermissionComponent(Constants.PERMISSIONS),
+
                 // Configs
                 ConfigGenerator.newInstance(SettingConfig.class, new BukkitConfig(this, "config.yml")),
                 ConfigGenerator.newInstance(MessageConfig.class, new BukkitConfig(this, "messages.yml")),

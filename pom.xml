@@ -455,6 +455,10 @@
 			<groupId>io.github.projectunified</groupId>
 			<artifactId>minelib-spigot-plugin-base</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>io.github.projectunified</groupId>
+			<artifactId>minelib-spigot-plugin-permission</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>io.github.projectunified</groupId>
