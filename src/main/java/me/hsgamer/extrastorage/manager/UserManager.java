@@ -96,22 +96,24 @@ public final class UserManager extends SimpleDataHolder<UUID, UserImpl> implemen
     }
 
     public void save(UUID uuid) {
-        UserImpl toSave = saveMapRef.get().remove(uuid);
-        if (toSave == null) return;
+        AsyncScheduler.get(instance).run(() -> {
+            UserImpl toSave = saveMapRef.get().remove(uuid);
+            if (toSave == null) return;
 
-        Optional<DataStorage.Modifier<UUID, UserImpl>> optionalModifier = storage.modify();
-        if (!optionalModifier.isPresent()) {
-            instance.getLogger().log(Level.WARNING, "Failed to get modifier for user storage");
-            return;
-        }
-        DataStorage.Modifier<UUID, UserImpl> modifier = optionalModifier.get();
-        try {
-            modifier.save(Collections.singletonMap(uuid, toSave));
-            modifier.commit();
-        } catch (Exception e) {
-            instance.getLogger().log(Level.SEVERE, "Error while saving user data for " + uuid, e);
-            modifier.rollback();
-        }
+            Optional<DataStorage.Modifier<UUID, UserImpl>> optionalModifier = storage.modify();
+            if (!optionalModifier.isPresent()) {
+                instance.getLogger().log(Level.WARNING, "Failed to get modifier for user storage");
+                return;
+            }
+            DataStorage.Modifier<UUID, UserImpl> modifier = optionalModifier.get();
+            try {
+                modifier.save(Collections.singletonMap(uuid, toSave));
+                modifier.commit();
+            } catch (Exception e) {
+                instance.getLogger().log(Level.SEVERE, "Error while saving user data for " + uuid, e);
+                modifier.rollback();
+            }
+        });
     }
 
     @Override
