@@ -1,2 +1,3 @@
 - **Fix a degradation when interacting partner's storage**
+  - It should now not schedule a save every interaction on partner's storage
 - **Update core dependencies**

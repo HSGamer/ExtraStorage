@@ -166,7 +166,6 @@ public class StorageGUI extends BaseGUI<StorageGUI.SortType, StorageGuiConfig, S
                                 player.sendMessage(Utils.formatMessage(plugin.get(MessageConfig.class).success().movedItemsToStorage())
                                         .replaceAll(Utils.getRegex("quantity"), Digital.formatThousands(count))
                                         .replaceAll(Utils.getRegex("item"), setting.getNameFormatted(key, true)));
-                                if (!session.partner.isOnline()) session.partner.save();
 
                                 updateInventory(uuid);
                                 return;
@@ -202,8 +201,6 @@ public class StorageGUI extends BaseGUI<StorageGUI.SortType, StorageGuiConfig, S
                             if (setting.log().withdraw()) {
                                 plugin.get(Log.class).log(player, session.partner.getOfflinePlayer(), Log.Action.WITHDRAW, item.getKey(), free, -1);
                             }
-
-                            if (!session.partner.isOnline()) session.partner.save();
 
                             player.sendMessage(Utils.formatMessage(plugin.get(MessageConfig.class).success().withdrewItem())
                                     .replaceAll(Utils.getRegex("quantity"), Digital.formatThousands(free))
