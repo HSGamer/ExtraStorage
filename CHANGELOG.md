@@ -1,9 +1,2 @@
-- **Add back WildStacker support**
-  - Pickup works again with WildStacker 2026.1 and newer.
-  - WildStacker handles the pickup at the handler level, so on a partial pickup the remaining items are dropped back into the world. They appear where the item was, which can look like the items popping out of the player.
-- **Add UltimateStacker 5 support**
-  - Pickup is enabled for UltimateStacker 5 and stays disabled for other major versions.
-- **Fix losing the amount that did not fit into the inventory**
-  - For items that RoseStacker or UltimateStacker do not stack, the whole stack is counted now, so a nearly full inventory no longer loses the rest.
-- **Drop UltraEconomy support**
-  - The plugin is abandoned according to its latest update, and the site is down, so I think it's time to remove it.
+- **Fix a degradation when interacting partner's storage**
+- **Update core dependencies**
