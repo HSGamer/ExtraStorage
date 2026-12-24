@@ -3,6 +3,7 @@ package me.hsgamer.extrastorage.gui;
 import io.github.projectunified.craftux.common.Button;
 import io.github.projectunified.craftux.mask.ButtonPaginatedMask;
 import io.github.projectunified.craftux.spigot.SpigotInventoryUI;
+import me.hsgamer.extrastorage.Debug;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.extrastorage.api.item.Item;
 import me.hsgamer.extrastorage.api.storage.Storage;
@@ -32,6 +33,7 @@ public class FilterGUI extends BaseGUI<FilterGUI.SortType, FilterGuiConfig, Filt
     public void openFor(Player player) {
         FilterData data = sessions.computeIfAbsent(player.getUniqueId(), FilterData::new);
         data.confirm = false;
+        Debug.log("[FILTER] Opening the filter GUI for " + player.getName() + ", session present: " + sessions.containsKey(player.getUniqueId()));
         SpigotInventoryUI inv = getInventory(player);
         inv.update();
         inv.open();
@@ -40,20 +42,32 @@ public class FilterGUI extends BaseGUI<FilterGUI.SortType, FilterGuiConfig, Filt
     @Override
     protected void onBottomInventoryClick(InventoryClickEvent event) {
         Player player = (Player) event.getWhoClicked();
+        Debug.log("[FILTER] " + player.getName() + " interacted with the bottom inventory (slot " + event.getRawSlot() + ")");
         FilterData data = sessions.get(player.getUniqueId());
-        if (data == null) return;
+        if (data == null) {
+            Debug.log("[FILTER] " + player.getName() + " clicked in the bottom inventory but the session is missing");
+            return;
+        }
 
         final ItemStack clickedItem = event.getCurrentItem();
-        if (ItemUtil.isAir(clickedItem)) return;
+        if (ItemUtil.isAir(clickedItem)) {
+            Debug.log("[FILTER] " + player.getName() + " clicked an empty slot");
+            return;
+        }
 
         final String validKey = ItemUtil.toMaterialKey(clickedItem);
         if (validKey.equals(Constants.INVALID)) {
+            Debug.log("[FILTER] " + player.getName() + " clicked an item with the invalid key " + validKey);
             player.sendMessage(Utils.formatMessage(plugin.get(MessageConfig.class).fail().invalidItem()));
             return;
         }
-        if (data.storage.canStore(validKey)) return;
+        if (data.storage.canStore(validKey)) {
+            Debug.log("[FILTER] " + player.getName() + " clicked " + validKey + " which is already in the filter");
+            return;
+        }
 
         if (plugin.get(SettingConfig.class).getNormalizedBlacklist().contains(validKey) || (plugin.get(SettingConfig.class).limitWhitelist() && !plugin.get(SettingConfig.class).getNormalizedWhitelist().contains(validKey))) {
+            Debug.log("[FILTER] " + player.getName() + " clicked the blocked item " + validKey);
             player.sendMessage(Utils.formatMessage(plugin.get(MessageConfig.class).fail().itemBlacklisted()));
             return;
         }
@@ -61,6 +75,7 @@ public class FilterGUI extends BaseGUI<FilterGUI.SortType, FilterGuiConfig, Filt
         Optional<Item> optional = data.storage.getItem(validKey);
         if (optional.isPresent()) optional.get().setFiltered(true);
         else data.storage.addNewItem(validKey);
+        Debug.log("[FILTER] " + player.getName() + " added " + validKey + " to the filter");
 
         updateInventory(player.getUniqueId());
     }

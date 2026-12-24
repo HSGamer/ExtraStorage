@@ -80,19 +80,16 @@ public class ItemUtil {
                 }
             }
 
-            Debug.log(
-                    "[ITEM] Item: " + item,
-                    "[ITEM] ItemKey: " + itemKey,
-                    "[ITEM] KeyStr: " + keyStr
-            );
+            if (keyStr.equals(Constants.INVALID)) {
+                Debug.log("[ITEM] Invalid item: " + item + ", ItemKey: " + itemKey);
+            }
 
             return keyStr;
         } else {
             String keyStr = normalizeMaterialKey(key.toString());
-            Debug.log(
-                    "[KEY] Key: " + key,
-                    "[KEY] KeyStr: " + keyStr
-            );
+            if (!getItem(keyStr).isValid()) {
+                Debug.log("[KEY] Invalid key: " + key + ", KeyStr: " + keyStr);
+            }
             return keyStr;
         }
     }
