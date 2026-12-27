@@ -1,6 +1,6 @@
 package me.hsgamer.extrastorage.manager;
 
-import io.github.projectunified.maptemplate.MapTemplate;
+import io.github.projectunified.maptemplate.VariableStringReplacer;
 import io.github.projectunified.minelib.spigot.scheduler.async.AsyncScheduler;
 import me.hsgamer.extrastorage.ExtraStorage;
 import me.hsgamer.hscore.action.builder.ActionBuilder;
@@ -38,10 +38,10 @@ public class ActionManager extends ActionBuilder<ActionInput> {
     }
 
     public UnaryOperator<String> getReplacer(UUID uuid) {
-        MapTemplate mapTemplate = MapTemplate.builder()
+        VariableStringReplacer replacer = VariableStringReplacer.builder()
                 .setVariableFunction(s -> variableManager.tryReplace(s, uuid))
                 .build();
-        return s -> Objects.toString(mapTemplate.apply(s));
+        return s -> Objects.toString(replacer.apply(s));
     }
 
     public Consumer<UUID> createRunnable(List<String> list) {
