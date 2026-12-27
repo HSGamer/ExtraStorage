@@ -15,7 +15,6 @@
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-		<topper.version>4.22.0</topper.version>
 		<spigot.version>1.20-R0.1-SNAPSHOT</spigot.version>
 		<bstats.version>3.2.1</bstats.version>
 		<faststats.version>0.22.0</faststats.version>
@@ -198,6 +197,13 @@
 				<groupId>me.hsgamer</groupId>
 				<artifactId>hscore-bom</artifactId>
 				<version>4.11.0</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>me.hsgamer</groupId>
+				<artifactId>topper-bom</artifactId>
+				<version>4.25.0</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -394,22 +400,18 @@
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>topper-data-simple</artifactId>
-			<version>${topper.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>topper-storage-sql-converter</artifactId>
-			<version>${topper.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>topper-storage-sql-mysql</artifactId>
-			<version>${topper.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>me.hsgamer</groupId>
 			<artifactId>topper-storage-sql-sqlite</artifactId>
-			<version>${topper.version}</version>
 		</dependency>
 
 		<dependency>
