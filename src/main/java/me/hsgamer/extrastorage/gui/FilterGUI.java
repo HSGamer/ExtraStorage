@@ -45,8 +45,8 @@ public class FilterGUI extends BaseGUI<FilterGUI.SortType, FilterGuiConfig, Filt
         Debug.log("[FILTER] " + player.getName() + " interacted with the bottom inventory (slot " + event.getRawSlot() + ")");
         FilterData data = sessions.get(player.getUniqueId());
         if (data == null) {
-            Debug.log("[FILTER] " + player.getName() + " clicked in the bottom inventory but the session is missing");
-            return;
+            Debug.log("[FILTER] " + player.getName() + " clicked in the bottom inventory but the session is missing, recreating it");
+            data = sessions.computeIfAbsent(player.getUniqueId(), FilterData::new);
         }
 
         final ItemStack clickedItem = event.getCurrentItem();
@@ -84,10 +84,8 @@ public class FilterGUI extends BaseGUI<FilterGUI.SortType, FilterGuiConfig, Filt
     protected void buildMask() {
         processDecorateItems();
 
-        ButtonPaginatedMask repMask = createRepresentItemsMask(uuid -> {
-            FilterData d = sessions.get(uuid);
-            return d == null ? Collections.emptyList() : getRepresentItems(d, config.representItem());
-        });
+        ButtonPaginatedMask repMask = createRepresentItemsMask(uuid ->
+                getRepresentItems(sessions.computeIfAbsent(uuid, FilterData::new), config.representItem()));
 
         FilterGuiConfig.FilterControlItemsConfig ctrl = config.controlItems();
 

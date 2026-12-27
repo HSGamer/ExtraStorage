@@ -35,6 +35,7 @@ import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -42,8 +43,8 @@ import java.util.stream.Stream;
 public abstract class BaseGUI<S extends Enum<S>, C extends GuiConfig, D> implements Reloadable, Loadable {
     protected final ExtraStorage plugin;
     protected final Class<S> sortClass;
-    protected final Map<UUID, SpigotInventoryUI> openInventories = new HashMap<>();
-    protected final Map<UUID, D> sessions = new HashMap<>();
+    protected final Map<UUID, SpigotInventoryUI> openInventories = new ConcurrentHashMap<>();
+    protected final Map<UUID, D> sessions = new ConcurrentHashMap<>();
     protected final C config;
     protected HybridMask mask;
 
@@ -147,15 +148,17 @@ public abstract class BaseGUI<S extends Enum<S>, C extends GuiConfig, D> impleme
 
     @Override
     public void reload() {
-        openInventories.forEach((uuid, spigotInventoryUI) -> {
-            Player player = Bukkit.getPlayer(uuid);
-            if (player == null) return;
-            if (player.getOpenInventory().getTopInventory().getHolder() == spigotInventoryUI) {
-                player.closeInventory();
-            }
-        });
+        // snapshot and clear first, so a GUI opened while the close loop runs keeps its fresh session
+        List<Map.Entry<UUID, SpigotInventoryUI>> open = new ArrayList<>(openInventories.entrySet());
         sessions.clear();
         openInventories.clear();
+        for (Map.Entry<UUID, SpigotInventoryUI> entry : open) {
+            Player player = Bukkit.getPlayer(entry.getKey());
+            if (player == null) continue;
+            if (player.getOpenInventory().getTopInventory().getHolder() == entry.getValue()) {
+                player.closeInventory();
+            }
+        }
         config.reloadConfig();
         loadMask();
     }
