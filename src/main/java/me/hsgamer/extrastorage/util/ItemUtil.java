@@ -80,6 +80,8 @@ public class ItemUtil {
                 }
             }
 
+            if (keyStr == null) keyStr = Constants.INVALID;
+
             if (keyStr.equals(Constants.INVALID)) {
                 Debug.log("[ITEM] Invalid item: " + item + ", ItemKey: " + itemKey);
             }
