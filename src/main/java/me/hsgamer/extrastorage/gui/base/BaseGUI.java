@@ -171,22 +171,7 @@ public abstract class BaseGUI<S extends Enum<S>, C extends GuiConfig, D> impleme
     protected abstract void buildMask();
 
     protected SpigotInventoryUI createInventory(Player player) {
-        SpigotInventoryUI inv = new SpigotInventoryUI(
-                player.getUniqueId(),
-                Utils.colorize(config.settings().title()),
-                Digital.getBetween(9, 54, config.settings().rows() * 9)
-        ) {
-            @Override
-            protected boolean onClick(InventoryClickEvent event) {
-                if (event.getClickedInventory() == player.getOpenInventory().getTopInventory()) {
-                    SoundUtil.getSoundPlayer(config.settings().sound()).accept(player);
-                }
-                if (event.getClickedInventory() == player.getOpenInventory().getBottomInventory()) {
-                    onBottomInventoryClick(event);
-                }
-                return super.onClick(event);
-            }
-        };
+        SpigotInventoryUI inv = new BaseInventoryUI(player.getUniqueId());
         inv.setMask(mask);
         return inv;
     }
@@ -421,6 +406,29 @@ public abstract class BaseGUI<S extends Enum<S>, C extends GuiConfig, D> impleme
                 return map;
             }
         });
+    }
+
+    private final class BaseInventoryUI extends SpigotInventoryUI {
+        public BaseInventoryUI(UUID viewerId) {
+            super(
+                    viewerId,
+                    Utils.colorize(config.settings().title()),
+                    Digital.getBetween(9, 54, config.settings().rows() * 9)
+            );
+        }
+
+        @Override
+        protected boolean onClick(InventoryClickEvent event) {
+            if (event.getClickedInventory() == event.getView().getTopInventory()) {
+                if (event.getWhoClicked() instanceof Player) {
+                    SoundUtil.getSoundPlayer(config.settings().sound()).accept((Player) event.getWhoClicked());
+                }
+            }
+            if (event.getClickedInventory() == event.getView().getBottomInventory()) {
+                onBottomInventoryClick(event);
+            }
+            return super.onClick(event);
+        }
     }
 
     public static class SortButtonConfig<S extends Enum<S>> {
