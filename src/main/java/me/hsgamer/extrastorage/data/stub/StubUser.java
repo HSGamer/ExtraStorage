@@ -17,36 +17,34 @@ import java.util.stream.Collectors;
 
 public class StubUser implements User {
     final DataEntry<UUID, UserImpl> entry;
-    private final OfflinePlayer offlinePlayer;
 
     public StubUser(DataEntry<UUID, UserImpl> entry) {
         this.entry = entry;
-        this.offlinePlayer = Bukkit.getOfflinePlayer(entry.getKey());
     }
 
     @Override
     public OfflinePlayer getOfflinePlayer() {
-        return offlinePlayer;
+        return Bukkit.getOfflinePlayer(entry.getKey());
     }
 
     @Override
     public Player getPlayer() {
-        return offlinePlayer.getPlayer();
+        return getOfflinePlayer().getPlayer();
     }
 
     @Override
     public UUID getUUID() {
-        return offlinePlayer.getUniqueId();
+        return entry.getKey();
     }
 
     @Override
     public String getName() {
-        return offlinePlayer.getName();
+        return getOfflinePlayer().getName();
     }
 
     @Override
     public boolean isOnline() {
-        return offlinePlayer.isOnline();
+        return Bukkit.getPlayer(entry.getKey()) != null;
     }
 
     @Override
